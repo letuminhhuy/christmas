@@ -1,0 +1,14 @@
+/* [greeting.css] Tiêu đề Merry Christmas + lời chúc ở đầu trang. */
+#greeting{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 4vh);text-align:center;pointer-events:none;padding:0 20px;opacity:0;transform:translateY(-20px);transition:opacity 1.5s,transform 1.5s}
+#greeting.show{opacity:1;transform:none}
+#greeting h1{font-family:'Mountains of Christmas',cursive,serif;font-size:clamp(38px,8vw,84px);margin:0;color:var(--gold);text-shadow:0 0 18px rgba(255,200,80,.7),0 3px 0 #a3202f;animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 10px rgba(255,200,80,.4),0 3px 0 #a3202f}to{text-shadow:0 0 30px rgba(255,220,120,1),0 3px 0 #a3202f}}
+.greeting-orn,.greeting-text,#greeting-to{opacity:0;transition:opacity 1.4s 1s}
+#greeting.show .greeting-orn,#greeting.show .greeting-text,#greeting.show #greeting-to{opacity:1}
+.greeting-orn{display:flex;align-items:center;justify-content:center;gap:12px;max-width:320px;margin:12px auto 10px;color:var(--gold);font-size:13px;letter-spacing:.5em;padding-left:.5em}
+.greeting-orn::before,.greeting-orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.greeting-orn::after{transform:scaleX(-1)}
+#greeting-to{margin:0 0 6px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+#greeting-to:empty{display:none}
+.greeting-text{max-width:520px;margin:0 auto;font-size:clamp(14px,2.1vw,18px);line-height:1.75;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.greeting-text em{font-style:normal;font-weight:700;color:var(--gold)}

@@ -1,0 +1,6 @@
+/* [hint.css] Bong bóng gợi ý bay trên hộp quà. */
+#hint{position:fixed;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;padding:7px 14px;border-radius:14px;background:#fff6e3;color:#5a1a24;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.4),0 0 18px rgba(255,210,100,.5)}
+#hint::after{content:"";position:absolute;left:50%;bottom:-5px;width:11px;height:11px;margin-left:-5px;background:#fff6e3;transform:rotate(45deg);border-radius:2px}
+#hint.show{opacity:1}
+#hint span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
