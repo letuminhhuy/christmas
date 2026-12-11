@@ -1,7 +1,11 @@
 /* [base.css] Biến màu, reset, canvas 3D. */
 :root{color-scheme:dark;--gold:#ffd86b;--red:#ff4d5e;--bg:#050b1f;--glass:rgba(255,255,255,.12)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:'Quicksand',system-ui,sans-serif;overflow:hidden}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
 canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas.can-click{cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.06)}}
+
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,4,14,.6) 100%)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

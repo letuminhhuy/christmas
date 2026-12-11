@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Giáng Sinh An Lành 🎄</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Be+Vietnam+Pro:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/greeting.css">
@@ -13,10 +13,16 @@
 <link rel="stylesheet" href="css/popup.css">
 </head>
 <body>
+<div id="vignette"></div>
 <audio id="bgm" loop preload="auto" src="assets/audio/jingle-bells.mp3"></audio>
 
 <!-- Màn hình mở đầu -->
-<div id="intro"><div class="tree">🎄</div><h2>Giáng Sinh An Lành</h2><p>Bật loa để có trải nghiệm trọn vẹn nhé!</p><button id="intro-btn">Mở quà Giáng Sinh 🎁</button></div>
+<div id="intro">
+  <svg class="intro-tree" viewBox="0 0 64 82" aria-hidden="true"><path d="M32 14L46 34H18zM32 28L50 52H14zM32 46L54 72H10z"/><rect x="28" y="72" width="8" height="9" rx="1"/><path class="star" d="M32 1l2.4 5 5.4.8-3.9 3.8.9 5.4L32 13.4l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z"/></svg>
+  <h2>Giáng Sinh An Lành</h2>
+  <p>Một món quà nhỏ dành cho bạn. Bật loa để nghe nhạc nhé.</p>
+  <button id="intro-btn">Mở quà</button>
+</div>
 
 <!-- Tiêu đề + lời chúc -->
 <div id="greeting">
@@ -44,8 +50,10 @@
     <p id="wish-text"></p>
     <p id="card-extra"></p>
     <p class="card-sign" id="card-sign">— Santa 🎅</p>
+    <p id="card-collect"></p>
     <div class="card-actions">
       <button id="popup-save" class="ghost">⬇ Lưu thẻ</button>
+      <button id="popup-copy" class="ghost">📋 Chép caption</button>
       <button id="popup-wall" class="ghost" hidden>🖼 Hình nền</button>
       <button id="popup-next">Mở quà khác</button>
     </div>
@@ -54,6 +62,13 @@
 
 <!-- Thư viện 3D -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Hậu kỳ phát sáng (bloom). Thiếu cũng không sao, trang tự chạy bản thường -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <!-- Thứ tự nạp quan trọng: cấu hình → dữ liệu → cảnh 3D → giao diện → vòng lặp -->
 <script src="js/config.js"></script>
 <script src="js/data/wishes.js"></script>
@@ -68,6 +83,7 @@
 <script src="js/ui/sfx.js"></script>
 <script src="js/ui/hint.js"></script>
 <script src="js/ui/card-image.js"></script>
+<script src="js/ui/collection.js"></script>
 <script src="js/ui/wish-popup.js"></script>
 <script src="js/ui/intro.js"></script>
 <script src="js/main.js"></script>

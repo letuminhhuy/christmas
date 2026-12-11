@@ -1,5 +1,5 @@
 /* [ui/card-image.js] Xuất thẻ quà thành ảnh PNG vuông (có watermark) + hình nền điện thoại cho thẻ Secret. */
-const FONT='Quicksand,"Segoe UI",system-ui,sans-serif';
+const FONT='"Be Vietnam Pro","Segoe UI",system-ui,sans-serif';
 function wrapText(g,text,x,y,maxW,lh){
   let line='';text.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);y+=lh;line=w}else line=t});
   g.fillText(line,x,y);return y+lh}
@@ -15,7 +15,7 @@ function saveCardImage(card){
   if(card.title){g.font='700 56px '+FONT;g.fillStyle='#ffd86b';g.fillText(card.title,S/2,y);y+=84;g.fillStyle='#fff'}
   g.font='700 50px '+FONT;y=wrapText(g,card.text,S/2,y,820,70);
   if(card.extra){g.font='700 34px '+FONT;g.fillStyle='#ffd86b';wrapText(g,card.extra,S/2,y+20,820,48)}
-  g.font='500 28px '+FONT;g.fillStyle='rgba(255,255,255,.6)';g.fillText('🎄 '+location.host+location.pathname.replace(/index\.html$/,''),S/2,S-95);
+  g.font='500 28px '+FONT;g.fillStyle='rgba(255,255,255,.6)';g.fillText('Thẻ #'+card.no,S/2,S-140);g.fillText('🎄 '+location.host+location.pathname.replace(/index\.html$/,''),S/2,S-95);
   download(c,'the-qua-giang-sinh.png')}
 function saveWallpaper(){
   const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
